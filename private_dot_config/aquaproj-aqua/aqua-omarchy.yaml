@@ -3,7 +3,7 @@
 # GitHub workflow updates; install only this curated subset on Omarchy.
 registries:
 - type: standard
-  ref: v4.595.0
+  ref: v4.596.0
 - name: local
   type: local
   path: registry.yaml
@@ -13,7 +13,7 @@ packages:
 - name: twpayne/chezmoi@v2.74.2
 - name: timhartmann7/omnyssh@v1.1.5
   registry: local
-- name: dandavison/delta@0.22.0
+- name: dandavison/delta@0.23.0
 - name: Wilfred/difftastic@0.70.0
   update:
     enabled: false
