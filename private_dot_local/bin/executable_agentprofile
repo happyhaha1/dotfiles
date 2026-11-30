@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# 人格档案切换器：omp 与 pi 共用同一份正文。
+#
+#   agentprofile list              列出档案，标出当前生效的那个
+#   agentprofile use <name>        全局切换：重指 omp / pi 的 APPEND_SYSTEM.md 软链
+#   agentprofile off               撤掉注入，回到 pi / omp 自己的默认提示词
+#   agentprofile <name>            单次运行 omp：omp --append-system-prompt <档案>
+#   agentprofile <name> <cmd...>   单次运行指定命令：<cmd> --append-system-prompt <档案>
+#
+# 档案目录：${XDG_CONFIG_HOME:-~/.config}/agent-persona/<name>.md
+# 软链目标：~/.agents/APPEND_SYSTEM.md（omp）、~/.pi/agent/APPEND_SYSTEM.md（pi）
+# 两个软链都不由 chezmoi 管理：chezmoi 只种档案正文。
+set -euo pipefail
+
+dir="${XDG_CONFIG_HOME:-$HOME/.config}/agent-persona"
+targets=("$HOME/.agents/APPEND_SYSTEM.md" "$HOME/.pi/agent/APPEND_SYSTEM.md")
+
+usage() {
+	cat >&2 <<'EOF'
+usage:
+  agentprofile list
+  agentprofile use <name>
+  agentprofile off
+  agentprofile <name>
+  agentprofile <name> <command...>
+
+例：
+  agentprofile list
+  agentprofile use work
+  agentprofile off
+  agentprofile work
+  agentprofile work omp -p '跑一遍检查'
+EOF
+	exit 2
+}
+
+profile_path() {
+	local name="$1" src="$dir/$1.md"
+	if [[ ! -f "$src" ]]; then
+		printf '没有这个档案：%s（应在 %s）\n' "$name" "$src" >&2
+		exit 2
+	fi
+	printf '%s' "$src"
+}
+
+# 目标位置若是真文件（非软链）就拒绝覆盖，避免吞掉别人写的内容。
+link_profile() {
+	local src="$1" t
+	for t in "${targets[@]}"; do
+		if [[ -e "$t" && ! -L "$t" ]]; then
+			printf '目标不是软链，拒绝覆盖：%s\n' "$t" >&2
+			exit 3
+		fi
+		mkdir -p "$(dirname "$t")"
+		ln -sfn "$src" "$t"
+	done
+}
+
+case "${1:-}" in
+"" | -h | --help)
+	usage
+	;;
+list)
+	if [[ ! -d "$dir" ]]; then
+		printf '档案目录不存在：%s\n' "$dir" >&2
+		exit 1
+	fi
+	shopt -s nullglob
+	found=("$dir"/*.md)
+	shopt -u nullglob
+	if ((${#found[@]} == 0)); then
+		printf '档案目录为空：%s\n' "$dir" >&2
+		exit 1
+	fi
+	active="$(readlink "${targets[0]}" 2>/dev/null || true)"
+	for f in "${found[@]}"; do
+		if [[ "$f" == "$active" ]]; then
+			printf '* %s\n' "$(basename "$f" .md)"
+		else
+			printf '  %s\n' "$(basename "$f" .md)"
+		fi
+	done
+	if [[ -z "$active" ]]; then
+		printf '（未注入，使用 pi / omp 自己的默认提示词）\n'
+	fi
+	;;
+use)
+	name="${2:-}"
+	[[ -n "$name" ]] || usage
+	src="$(profile_path "$name")" || exit $?
+	link_profile "$src"
+	printf '已切换到 %s\n' "$name"
+	for t in "${targets[@]}"; do
+		printf '  %s -> %s\n' "$t" "$(readlink "$t")"
+	done
+	printf '已在运行的会话执行 /reload 生效\n'
+	;;
+off)
+	removed=0
+	for t in "${targets[@]}"; do
+		if [[ -L "$t" ]]; then
+			rm -f "$t"
+			printf '已移除 %s\n' "$t"
+			removed=1
+		fi
+	done
+	if ((removed == 0)); then
+		printf '本来就没有注入\n'
+	fi
+	printf 'pi / omp 回到各自默认提示词；已在运行的会话执行 /reload 生效\n'
+	;;
+*)
+	name="$1"
+	shift
+	src="$(profile_path "$name")" || exit $?
+	if (($#)); then
+		exec "$@" --append-system-prompt "$src"
+	fi
+	exec omp --append-system-prompt "$src"
+	;;
+esac
