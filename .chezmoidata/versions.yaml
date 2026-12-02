@@ -13,7 +13,7 @@ versions:
   openvikingExtensionVersion: v0.5.7
   openvikingExtensionRev: 585e854831b689f44afa8510bfc671617912838f
   # The CLI and packaged guard use the same release.
-  graphifyVersion: 0.9.124
+  graphifyVersion: 0.9.125
   # EasyTier release asset pin (macOS office-server only); update together with
   # its GitHub SHA-256 digest.
   easytierVersion: v2.6.4
