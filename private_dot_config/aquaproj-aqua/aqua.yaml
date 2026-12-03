@@ -7,7 +7,7 @@ registries:
     path: registry.yaml
 packages:
   - name: nektos/act@v0.2.99
-  - name: atuinsh/atuin@v18.25.1
+  - name: atuinsh/atuin@v18.26.0
   - name: sharkdp/bat@v0.27.0
   - name: eth-p/bat-extras@v2024.08.24
     # aqua update can downgrade to v20200408 due semver ordering;
@@ -16,9 +16,9 @@ packages:
       enabled: false
   # - name: anthropics/claude-code@v2.1.228
   - name: openai/codex@rust-v0.173.0
-  - name: alibaba/open-code-review@v1.14.7
+  - name: alibaba/open-code-review@v1.14.8
   - name: direnv/direnv@v2.38.2
-  - name: jdx/mise@v2026.12.1
+  - name: jdx/mise@v2026.12.2
     tags:
       - bootstrap
 
@@ -67,17 +67,17 @@ packages:
   - name: BurntSushi/ripgrep@16.0.0
   - name: phiresky/ripgrep-all@v0.10.10
   - name: chmln/sd@v1.1.0
-  - name: joshmedeski/sesh@v2.34.0
+  - name: joshmedeski/sesh@v2.35.0
   - name: skim-rs/skim@v5.9.0
   - name: starship/starship@v1.27.0
-  - name: koalaman/shellcheck@v0.11.0
+  - name: koalaman/shellcheck@v0.12.0
   - name: mvdan/sh@v3.15.0
   - name: numtide/treefmt@v2.6.0
   - name: dduan/tre@v0.4.0
   - name: sxyazi/yazi@v26.9.1
   - name: ytdl-org/ytdl-nightly@2026.11.29
   - name: mikefarah/yq@v4.54.3
-  - name: ajeetdsouza/zoxide@v0.10.0
+  - name: ajeetdsouza/zoxide@v0.11.0
   - name: zellij-org/zellij@v0.46.1
   - name: k3d-io/k3d@v5.9.0
   - name: herdrdev/herdr@v0.9.5
