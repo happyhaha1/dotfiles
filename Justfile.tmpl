@@ -214,8 +214,8 @@ doctor:
 
     if [[ "${encryption:-false}" == true ]]; then
         need_cmd age
-        need_file "$HOME/.ssh/main"
-        need_file "$HOME/.ssh/main.pub"
+        need_file "$HOME/.config/chezmoi/age/identity.txt"
+        need_file "$HOME/.config/chezmoi/age/recipients.txt"
     else
         warn 'encryption is disabled in chezmoi data'
     fi

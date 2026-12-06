@@ -31,11 +31,14 @@ Nix 中的 macOS defaults、主机名、时区、电源和 Touch ID sudo 设置�
 3. 如果仓库中的加密文件需要应用，必须通过安全方式准备：
 
    ```text
-   ~/.ssh/main
-   ~/.ssh/main.pub
+   ~/.config/chezmoi/age/identity.txt
+   ~/.config/chezmoi/age/recipients.txt
    ```
 
+   两者为抗量子 age 密钥，私钥权限须为 `0600`；`recipients.txt` 可用
+   `age-keygen -y ~/.config/chezmoi/age/identity.txt` 重新导出。
    软件可以自动安装，但 age 私钥不能由 dotfiles 自动生成或恢复。
+   SSH 登录仍使用 `~/.ssh/main`。
 
 ### 初始化命令
 

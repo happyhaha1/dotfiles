@@ -242,7 +242,7 @@ omarchyIgnoreList:
   # Pi 本体由 mise 的 npm backend 管理，公共入口使用 mise 的 Node；~/.pi 的
   # settings.json 由 modify_ 脚本断言 UI/工具/包，models.json 由 Magpie 写入，
   # auth.json 来自 age 加密源，sessions 按机器独立不纳管。
-  # ~/.ssh/config is encrypted with ~/.ssh/main and managed by this repo.
+  # ~/.ssh/config is encrypted with the chezmoi age key and managed by this repo.
   - .config/atuin
   - .config/bat
   - .config/delta

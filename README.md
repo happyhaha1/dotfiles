@@ -11,12 +11,16 @@
 chezmoi init --apply https://github.com/happyhaha1/dotfiles.git
 ```
 
-交互式初始化时，选择机器 profile，并选择这台机器是否拥有共享的 age/SSH 密钥。
-age 身份文件应位于：
+交互式初始化时，选择机器 profile，并选择这台机器是否拥有共享的 age 密钥。
+age 身份文件与公钥应位于既不由仓库管理也不进 Git 的本地路径：
 
 ```text
-~/.ssh/main
+~/.config/chezmoi/age/identity.txt
+~/.config/chezmoi/age/recipients.txt
 ```
+
+两者都是抗量子 age 密钥；用 `age-keygen -y identity.txt > recipients.txt` 从私钥导出公钥。
+换机器时从 Bitwarden 取回私钥文件，权限设为 `0600`。SSH 登录仍使用 `~/.ssh/main`。
 
 在已有机器上，先检查再谨慎应用：
 

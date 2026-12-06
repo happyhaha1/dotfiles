@@ -133,5 +133,5 @@ command = {{ $bootstrapCommand | quote }}
 {{ $ageCommand := joinPath .chezmoi.sourceDir ".chezmoitemplates/shell/age_command_wrapper.sh" -}}
 command = {{ $ageCommand | quote }}
 useBuiltin = false
-identity = "~/.ssh/main"
-recipientsFile = "~/.ssh/main.pub"
+identity = "~/.config/chezmoi/age/identity.txt"
+recipientsFile = "~/.config/chezmoi/age/recipients.txt"

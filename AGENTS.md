@@ -20,8 +20,10 @@ Chezmoi source names encode the target path and file attributes:
 
 - `dot_foo` targets `~/.foo`.
 - `private_` sets private permissions; `executable_` sets executable mode.
-- `encrypted_...age` is decrypted by chezmoi with the age identity configured
-  in `.chezmoi.toml.tmpl` (`~/.ssh/main`).
+- `encrypted_...age` is decrypted by chezmoi with the post-quantum age identity
+  configured in `.chezmoi.toml.tmpl` (`~/.config/chezmoi/age/identity.txt`); that
+  key is machine-local and never committed. SSH authentication still uses
+  `~/.ssh/main`.
 - `*.tmpl` files are rendered with persistent machine data from
   `~/.config/chezmoi/chezmoi.toml`; that local file is not this Git repository.
 - `.chezmoidata/` contains shared, non-secret declarations. Do not add a
