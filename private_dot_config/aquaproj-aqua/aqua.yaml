@@ -18,7 +18,7 @@ packages:
   - name: openai/codex@rust-v0.174.0
   - name: alibaba/open-code-review@v1.14.9
   - name: direnv/direnv@v2.38.2
-  - name: jdx/mise@v2026.12.3
+  - name: jdx/mise@v2026.12.4
     tags:
       - bootstrap
 
@@ -69,7 +69,7 @@ packages:
   - name: chmln/sd@v1.1.0
   - name: joshmedeski/sesh@v2.35.0
   - name: skim-rs/skim@v5.9.0
-  - name: starship/starship@v1.27.0
+  - name: starship/starship@v1.28.0
   - name: koalaman/shellcheck@v0.12.0
   - name: mvdan/sh@v3.15.0
   - name: numtide/treefmt@v2.6.0
