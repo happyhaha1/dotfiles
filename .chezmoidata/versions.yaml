@@ -2,7 +2,7 @@
 # Pinned versions (auto-updated by GitHub Actions)
 # ─────────────────────────────────────────────────────────────────────────────
 versions:
-  aquaInstaller: v4.1.2
+  aquaInstaller: v4.2.0
   aquaInstallerSha256: 644692ba00e9bb45906aa39370fb1f2b972046ba6801b2ae348b7380c40e6a4b
   aquaVersion: v2.66.1
   paperlib: 3.1.12
@@ -10,10 +10,10 @@ versions:
   mihomoForkBuild: 574c6db
   zashboardVersion: v3.30.0
   # Shared Pi/omp extension: stable release tag and its resolved commit.
-  openvikingExtensionVersion: v0.5.7
-  openvikingExtensionRev: 585e854831b689f44afa8510bfc671617912838f
+  openvikingExtensionVersion: v0.5.8
+  openvikingExtensionRev: f3c0d54902086a38d07e45b0aec04404026c65e4
   # The CLI and packaged guard use the same release.
-  graphifyVersion: 0.9.127
+  graphifyVersion: 0.9.128
   # EasyTier release asset pin (macOS office-server only); update together with
   # its GitHub SHA-256 digest.
   easytierVersion: v2.6.4
