@@ -3,7 +3,7 @@
 # GitHub workflow updates; install only this curated subset on Omarchy.
 registries:
 - type: standard
-  ref: v4.596.0
+  ref: v4.598.0
 - name: local
   type: local
   path: registry.yaml
