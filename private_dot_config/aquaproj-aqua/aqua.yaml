@@ -1,13 +1,13 @@
 ---
 registries:
   - type: standard
-    ref: v4.598.0 # renovate: depName=aquaproj/aqua-registry
+    ref: v4.599.0 # renovate: depName=aquaproj/aqua-registry
   - name: local
     type: local
     path: registry.yaml
 packages:
   - name: nektos/act@v0.2.99
-  - name: atuinsh/atuin@v18.26.0
+  - name: atuinsh/atuin@v18.27.0
   - name: sharkdp/bat@v0.27.0
   - name: eth-p/bat-extras@v2024.08.24
     # aqua update can downgrade to v20200408 due semver ordering;
@@ -15,7 +15,7 @@ packages:
     update:
       enabled: false
   # - name: anthropics/claude-code@v2.1.228
-  - name: openai/codex@rust-v0.174.0
+  - name: openai/codex@rust-v0.175.0
   - name: alibaba/open-code-review@v1.14.9
   - name: direnv/direnv@v2.38.2
   - name: jdx/mise@v2026.12.5
@@ -25,7 +25,7 @@ packages:
   # Standalone release binaries avoid Homebrew dependency trees when a
   # package publishes a macOS ARM64 artifact in the Standard Registry.
   - name: Kitware/CMake@v4.5.1
-  - name: twpayne/chezmoi@v2.74.2
+  - name: twpayne/chezmoi@v2.75.0
   - name: Tyrrrz/FFmpegBin@9.1
   - name: neovim/neovim@v0.12.7
   # ouch 0.8.3 dropped GitHub Artifact Attestations (cosign-only), so aqua's
@@ -67,7 +67,7 @@ packages:
   - name: BurntSushi/ripgrep@16.0.0
   - name: phiresky/ripgrep-all@v0.10.10
   - name: chmln/sd@v1.1.0
-  - name: joshmedeski/sesh@v2.35.0
+  - name: joshmedeski/sesh@v2.36.0
   - name: skim-rs/skim@v5.9.0
   - name: starship/starship@v1.28.0
   - name: koalaman/shellcheck@v0.12.0
