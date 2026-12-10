@@ -2,8 +2,8 @@
 # Pinned versions (auto-updated by GitHub Actions)
 # ─────────────────────────────────────────────────────────────────────────────
 versions:
-  aquaInstaller: v4.2.0
-  aquaInstallerSha256: 644692ba00e9bb45906aa39370fb1f2b972046ba6801b2ae348b7380c40e6a4b
+  aquaInstaller: v4.2.1
+  aquaInstallerSha256: 1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c
   aquaVersion: v2.66.1
   paperlib: 3.1.12
   gcloudVersion: 562.0.0
