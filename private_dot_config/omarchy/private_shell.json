@@ -1,24 +1,30 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 150,
-    "lock": 300
-  },
   "bar": {
-    "position": "top",
-    "transparent": true,
     "layout": {
+      "center": [
+        {
+          "id": "local.days"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        },
+        {
+          "id": "omarchy.weather"
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "omarchy.system-update"
+        }
+      ],
       "left": [
         {
           "id": "omarchy.menu"
         },
         {
           "id": "io.github.manateelazycat.window-switcher"
-        }
-      ],
-      "center": [
-        {
-          "id": "local.days"
         }
       ],
       "right": [
@@ -29,7 +35,6 @@
           "id": "omarchy.keyboard-layout"
         },
         {
-          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Shanghai",
@@ -51,11 +56,12 @@
               "name": "Dubai",
               "zone": "Asia/Dubai"
             }
-          ]
+          ],
+          "id": "omarchy.elsewhen"
         },
         {
-          "id": "harshith.system-monitor",
-          "barMode": "Adaptive"
+          "barMode": "Adaptive",
+          "id": "harshith.system-monitor"
         },
         {
           "id": "io.github.elevate08.qs-bitwarden-cli"
@@ -67,8 +73,8 @@
           "id": "metasequoia.msime"
         },
         {
-          "id": "omaplug",
-          "autoCheckUpdates": true
+          "autoCheckUpdates": true,
+          "id": "omaplug"
         },
         {
           "id": "omarchy.agents"
@@ -78,6 +84,9 @@
         },
         {
           "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.audio"
@@ -92,36 +101,33 @@
           "id": "jankeesvw.notification-center"
         }
       ],
-      "centerBegin": [
-        {
-          "id": "omarchy.indicators"
-        },
-        {
-          "id": "omarchy.weather"
-        }
-      ],
-      "centerEnd": [
-        {
-          "id": "omarchy.system-update"
-        }
-      ],
       "tray": []
-    }
+    },
+    "position": "top",
+    "transparent": true
   },
-  "plugins": [
-    {
-      "id": "io.github.sirjul1337.lock-explorer",
-      "tourSeen": true,
-      "openAs": "panel",
-      "design": "editorial"
-    }
+  "cloneSourceRestores": [
+    "io.github.sirjul1337.lock-explorer",
+    "io.github.manateelazycat.window-switcher"
   ],
   "disabledPlugins": [
     "omarchy.lock",
     "omarchy.workspaces"
   ],
-  "cloneSourceRestores": [
-    "io.github.sirjul1337.lock-explorer",
-    "io.github.manateelazycat.window-switcher"
-  ]
+  "dock": {
+    "visibility": "hidden"
+  },
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [
+    {
+      "design": "editorial",
+      "id": "io.github.sirjul1337.lock-explorer",
+      "openAs": "panel",
+      "tourSeen": true
+    }
+  ],
+  "version": 1
 }
