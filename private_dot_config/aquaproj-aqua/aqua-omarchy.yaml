@@ -9,7 +9,7 @@ registries:
   path: registry.yaml
 packages:
 - name: atuinsh/atuin@v18.28.0
-- name: openai/codex@rust-v0.177.4
+- name: openai/codex@rust-v0.178.0
 - name: twpayne/chezmoi@v2.75.0
 - name: timhartmann7/omnyssh@v1.1.5
   registry: local
@@ -23,7 +23,7 @@ packages:
 - name: git-lfs/git-lfs@v3.8.1
 - name: charmbracelet/glow@v3.1.0
 - name: casey/just@1.59.0
-- name: joshmedeski/sesh@v2.37.0
+- name: joshmedeski/sesh@v2.38.0
 - name: koalaman/shellcheck@v0.12.0
 - name: mvdan/sh@v3.15.0
 - name: numtide/treefmt@v2.6.0
