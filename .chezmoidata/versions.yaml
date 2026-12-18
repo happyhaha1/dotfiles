@@ -4,10 +4,10 @@
 versions:
   aquaInstaller: v4.2.1
   aquaInstallerSha256: 1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c
-  aquaVersion: v2.66.1
+  aquaVersion: v2.66.2
   paperlib: 3.1.12
   gcloudVersion: 562.0.0
-  mihomoForkBuild: 9a6d2e8
+  mihomoForkBuild: 319c9cd
   zashboardVersion: v3.30.0
   # Shared Pi/omp extension: stable release tag and its resolved commit.
   openvikingExtensionVersion: v0.5.9
