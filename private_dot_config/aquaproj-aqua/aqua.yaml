@@ -7,7 +7,7 @@ registries:
     path: registry.yaml
 packages:
   - name: nektos/act@v0.2.99
-  - name: atuinsh/atuin@v18.28.0
+  - name: atuinsh/atuin@v18.29.0
   - name: sharkdp/bat@v0.27.0
   - name: eth-p/bat-extras@v2024.08.24
     # aqua update can downgrade to v20200408 due semver ordering;
@@ -18,13 +18,13 @@ packages:
   - name: openai/codex@rust-v0.179.0
   - name: alibaba/open-code-review@v1.14.15
   - name: direnv/direnv@v2.38.2
-  - name: jdx/mise@v2026.12.11
+  - name: jdx/mise@v2026.12.12
     tags:
       - bootstrap
 
   # Standalone release binaries avoid Homebrew dependency trees when a
   # package publishes a macOS ARM64 artifact in the Standard Registry.
-  - name: Kitware/CMake@v4.5.1
+  - name: Kitware/CMake@v4.5.2
   - name: twpayne/chezmoi@v2.75.0
   - name: Tyrrrz/FFmpegBin@9.1
   - name: neovim/neovim@v0.13.0
@@ -39,7 +39,7 @@ packages:
   - name: timhartmann7/omnyssh@v1.1.5
     registry: local
   - name: muesli/duf@v0.9.1
-  - name: dandavison/delta@0.24.0
+  - name: dandavison/delta@0.25.0
   - name: Wilfred/difftastic@0.70.0
     update:
       enabled: false
