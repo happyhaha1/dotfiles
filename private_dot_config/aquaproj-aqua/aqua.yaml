@@ -1,7 +1,7 @@
 ---
 registries:
   - type: standard
-    ref: v4.607.0 # renovate: depName=aquaproj/aqua-registry
+    ref: v4.609.0 # renovate: depName=aquaproj/aqua-registry
   - name: local
     type: local
     path: registry.yaml
@@ -57,7 +57,7 @@ packages:
   - name: git-lfs/git-lfs@v3.8.1
   - name: charmbracelet/glow@v3.1.0
   - name: jqlang/jq@jq-1.8.2
-  - name: casey/just@1.59.0
+  - name: casey/just@1.60.0
   - name: jesseduffield/lazygit@v0.68.0
   - name: LuaLS/lua-language-server@3.19.4
   - name: tree-sitter/tree-sitter@v0.27.3
