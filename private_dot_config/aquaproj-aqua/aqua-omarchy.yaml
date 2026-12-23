@@ -3,13 +3,13 @@
 # GitHub workflow updates; install only this curated subset on Omarchy.
 registries:
 - type: standard
-  ref: v4.609.0
+  ref: v4.610.0
 - name: local
   type: local
   path: registry.yaml
 packages:
 - name: atuinsh/atuin@v18.29.0
-- name: openai/codex@rust-v0.179.0
+- name: openai/codex@rust-v0.180.0
 - name: twpayne/chezmoi@v2.75.0
 - name: timhartmann7/omnyssh@v1.1.5
   registry: local
