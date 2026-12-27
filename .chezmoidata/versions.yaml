@@ -7,13 +7,13 @@ versions:
   aquaVersion: v2.66.7
   paperlib: 3.1.12
   gcloudVersion: 562.0.0
-  mihomoForkBuild: 44f72d4
+  mihomoForkBuild: ad60cfd
   zashboardVersion: v3.30.0
   # Shared Pi/omp extension: stable release tag and its resolved commit.
   openvikingExtensionVersion: v0.6.0
   openvikingExtensionRev: b8340cc3dbd13414f71f79cd7104233f03887222
   # The CLI and packaged guard use the same release.
-  graphifyVersion: 0.9.133
+  graphifyVersion: 0.9.134
   # EasyTier release asset pin (macOS office-server only); update together with
   # its GitHub SHA-256 digest.
   easytierVersion: v2.7.2
