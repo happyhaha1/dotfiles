@@ -203,11 +203,24 @@ jobs:
             | senna-lang/herdr-agent-usage | `${{ steps.versions.outputs.herdr_agent_usage_ref }}` |
             | thanhdat77/herdr-navigator | `${{ steps.versions.outputs.herdr_navigator_ref }}` |
 
-      - name: Enable pull request auto-merge
+      - name: Merge pull request
         if: steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: |
           # Keep this branch current so the next day's aqua.yaml update PR
           # does not conflict with stale versions.yaml pins.
-          gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --auto --squash
+          #
+          # GitHub refuses to enable auto-merge on a pull request that is
+          # already in CLEAN status (no required checks left to wait for),
+          # which happens here because main has no required status checks.
+          # Merge directly in that case; any other error still fails the job.
+          n="${{ steps.pr.outputs.pull-request-number }}"
+          if ! out=$(gh pr merge "$n" --auto --squash 2>&1); then
+            if [[ "$out" == *"Pull request is in clean status"* ]]; then
+              gh pr merge "$n" --squash
+            else
+              printf '%s\n' "$out" >&2
+              exit 1
+            fi
+          fi
