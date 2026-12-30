@@ -10,10 +10,10 @@ registries:
 packages:
 - name: atuinsh/atuin@v18.29.0
 - name: openai/codex@rust-v0.180.0
-- name: twpayne/chezmoi@v2.75.0
+- name: twpayne/chezmoi@v2.75.1
 - name: timhartmann7/omnyssh@v1.1.5
   registry: local
-- name: dandavison/delta@0.25.0
+- name: dandavison/delta@0.26.2
 - name: Wilfred/difftastic@0.70.0
   update:
     enabled: false
