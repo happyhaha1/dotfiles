@@ -8,7 +8,7 @@ registries:
   type: local
   path: registry.yaml
 packages:
-- name: atuinsh/atuin@v18.30.0
+- name: atuinsh/atuin@v18.30.1
 - name: openai/codex@rust-v0.180.0
 - name: twpayne/chezmoi@v2.75.1
 - name: timhartmann7/omnyssh@v1.1.5
